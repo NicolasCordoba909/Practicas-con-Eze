@@ -25,7 +25,6 @@ public class EquipoController {
     @GetMapping("/{id}")
     public Equipo getEquipoById (@PathVariable Long id){
         return equipoService.getEquipoById(id);
-
     }
 
     @PostMapping
