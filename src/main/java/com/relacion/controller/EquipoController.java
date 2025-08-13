@@ -1,9 +1,11 @@
-package relacionClases;
+package com.relacion.controller;
 
+import com.relacion.entity.Equipo;
+import com.relacion.service.EquipoService;
+import com.relacion.entity.Jugador;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/equipos")
@@ -21,7 +23,7 @@ public class EquipoController {
     }
 
     @GetMapping("/{id}")
-    public Optional<Equipo> getEquipoById (@PathVariable Long id){
+    public Equipo getEquipoById (@PathVariable Long id){
         return equipoService.getEquipoById(id);
 
     }

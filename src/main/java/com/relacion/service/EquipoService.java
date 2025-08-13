@@ -1,9 +1,12 @@
-package relacionClases;
+package com.relacion.service;
 
+import com.relacion.entity.Equipo;
+import com.relacion.repository.EquipoRepository;
+import com.relacion.entity.Jugador;
+import com.relacion.repository.JugadorRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -21,7 +24,7 @@ public class EquipoService {
         return equipoRepository.findAll();
     }
 
-    public Optional<Equipo> getEquipoById (Long id){
+    public Equipo getEquipoById (Long id){
         return equipoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("equipo no encontrado"));
     }

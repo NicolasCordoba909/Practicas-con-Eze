@@ -1,4 +1,4 @@
-package relacionClases;
+package com.relacion.entity;
 
 import jakarta.persistence.*;
 
