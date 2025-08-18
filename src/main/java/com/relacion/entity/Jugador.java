@@ -1,7 +1,13 @@
 package com.relacion.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "jugador")
 public class Jugador {
@@ -13,41 +19,8 @@ public class Jugador {
     @Column(name = "nombre")
     private String nombre;
 
-    @Column(name = "equipo")
+
     @ManyToOne
-    @JoinColumn(name = "id", nullable = false)
+    @JoinColumn(name = "equipo_id")
     private Equipo equipo;
-
-    public Jugador() {
-    }
-
-    public Jugador(long id, String nombre, Equipo equipo) {
-        this.id = id;
-        this.nombre = nombre;
-        this.equipo = equipo;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public Equipo getEquipo() {
-        return equipo;
-    }
-
-    public void setEquipo(Equipo equipo) {
-        this.equipo = equipo;
-    }
 }

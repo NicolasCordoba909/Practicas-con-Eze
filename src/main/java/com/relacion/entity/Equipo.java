@@ -1,9 +1,14 @@
 package com.relacion.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.List;
-
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity
 @Table(name = "equipo")
 public class Equipo {
@@ -13,54 +18,12 @@ public class Equipo {
     @Column(name = "id")
     private long id;
 
-    @Column(name = "nombre")
+    @Column(name = "nombre", nullable = false)
     private String nombre;
 
-    @OneToMany(mappedBy = "jugador")
-    private List<Jugador> jugador;
+    @OneToMany(mappedBy = "equipo")
+    private List<Jugador> jugadores;
 
-    @Column(name = "estadio")
+    @Column(name = "estadio", nullable = false)
     private String estadio;
-
-    public Equipo() {
-    }
-
-    public Equipo(long id, String nombre, List<Jugador> jugador, String estadio) {
-        this.id = id;
-        this.nombre = nombre;
-        this.jugador = jugador;
-        this.estadio = estadio;
-    }
-
-    public long getId() {
-        return id;
-    }
-
-    public void setId(long id) {
-        this.id = id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public List<Jugador> getJugador() {
-        return jugador;
-    }
-
-    public void setJugador(List<Jugador> jugador) {
-        this.jugador = jugador;
-    }
-
-    public String getEstadio() {
-        return estadio;
-    }
-
-    public void setEstadio(String estadio) {
-        this.estadio = estadio;
-    }
 }
